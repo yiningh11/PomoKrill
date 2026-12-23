@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Sticky Pomodoro</title>
+<link rel="stylesheet" href="note.css">
+</head>
+<body>
+<main id="note">
+  <canvas id="art" aria-hidden="true"></canvas>
+  <header>
+    <span id="label">focus</span>
+    <span>
+      <button id="sound" class="plain" aria-pressed="true">sound on</button>
+      <button id="close" class="plain" aria-label="Hide the note">&times;</button>
+    </span>
+  </header>
+
+  <section id="timer" role="tabpanel" aria-labelledby="tab-timer">
+    <div id="clock" role="timer">25:00</div>
+    <p id="now"></p>
+    <div class="row"><button id="go">start</button><button id="rest">take a break</button></div>
+  </section>
+
+  <section id="break" role="tabpanel" aria-labelledby="tab-timer" hidden>
+    <p id="cat"></p>
+    <div aria-live="polite"><p id="ask"></p><p id="answer"></p><p id="fact"></p></div>
+    <div class="row"><button id="reveal">show a rare answer</button><button id="next">flip</button></div>
+    <div class="row"><button id="back">back to work</button><button id="more" hidden>2 more minutes</button></div>
+  </section>
+
+  <section id="list" role="tabpanel" aria-labelledby="tab-list" tabindex="-1" hidden>
+    <ul id="tasks"></ul>
+    <label id="writing" hidden><span class="sr">New task</span><span aria-hidden="true">/</span><input id="new" maxlength="120" autocomplete="off" placeholder="write a task"></label>
+    <button id="hint" class="plain">type / to add a task</button>
+  </section>
+
+  <nav role="tablist" aria-label="Note pages">
+    <button role="tab" id="tab-timer" aria-controls="timer" aria-selected="true">timer</button>
+    <button role="tab" id="tab-list" aria-controls="list" aria-selected="false">to-do list</button>
+  </nav>
+</main>
+<script src="core.js"></script>
+<script src="cards.js"></script>
+<script src="sounds.js"></script>
+<script src="art.js"></script>
+<script src="note.js"></script>
+</body>
+</html>

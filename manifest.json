@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Sticky Pomodoro",
+  "version": "0.1.0",
+  "description": "A riso-printed sticky note with a focus timer, a to-do list and rare-answer trivia breaks.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "alarms", "notifications", "offscreen"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Show or hide the sticky note", "default_icon": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" } },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "run_at": "document_idle" }],
+  "web_accessible_resources": [{ "resources": ["note.html"], "matches": ["http://*/*", "https://*/*"] }]
+}
