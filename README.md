@@ -12,6 +12,7 @@ A Pomodoro Chrome extension that turns your 5-minute study breaks into bite-size
 - Trivia cards: `cards.js`
 - Colors and text: top of `note.css`; print inks and shapes: `art.js`
 - Sounds: `sounds.js`
+- Mascot: `krill.webp`; page menu: `nav.js`
 
 The note can't appear on Chrome's own pages (such as `chrome://` and the new tab page) or the Chrome Web Store.
 Everything is saved in your browser. The extension doesn't read pages or send data anywhere.

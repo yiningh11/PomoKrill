@@ -5,13 +5,16 @@
 html, body { background: transparent; overflow: hidden; }
 body { font: 16px/1.35 "Coming Soon", cursive; color: var(--ink); -webkit-text-stroke: .25px currentColor; }
 #note { position: relative; width: 276px; height: 300px; margin: 12px; display: flex; flex-direction: column;
-  padding: 10px 14px; filter: drop-shadow(0 5px 7px rgb(20 30 70 / .28)); transform-origin: top left; }
-#art { position: absolute; inset: 0; width: 276px; height: 300px; clip-path: polygon(0 0, 100% 0, 100% 91%, 91% 100%, 0 100%); }
-/* the turned-up corner */
-#note::after { content: ""; position: absolute; right: 0; bottom: 0; width: 25px; height: 27px;
-  background: #f3e6ee; clip-path: polygon(0 0, 100% 0, 0 100%); }
-header, section, nav { position: relative; z-index: 1; }
-header { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+  padding: 14px; filter: drop-shadow(0 5px 7px rgb(20 30 70 / .28)); transform-origin: top left; }
+#art { position: absolute; inset: 0; width: 276px; height: 300px; }
+header, section { position: relative; z-index: 1; }
+/* above the sections, so the page menu can lie over them */
+header { z-index: 2; display: flex; justify-content: space-between; font-size: 14px; }
+#mascot { width: 48px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+#mascot img { display: block; }
+#mascot #sound { font-size: 12px; line-height: 16px; padding: 0; white-space: nowrap; }
+#corner { display: grid; grid-template-columns: auto auto; justify-content: end; align-content: space-between; justify-items: end; }
+#label { grid-column: 1 / -1; line-height: 16px; white-space: nowrap; }
 section { flex: 1; min-height: 0; outline: none; }
 button { font: inherit; font-size: 15px; color: var(--ink); background: var(--paper); cursor: pointer; padding: 3px 12px;
   -webkit-text-stroke: inherit; border: 1.5px solid var(--ink); border-radius: 14px 11px 15px 10px / 11px 15px 10px 14px; }
@@ -23,13 +26,14 @@ button.plain:hover { text-decoration: underline; }
 .row { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
 
 #timer { text-align: center; }
-#clock { font-size: 66px; line-height: 1; margin-top: 30px; -webkit-text-stroke: 1.6px currentColor;
+#clock { font-size: 66px; line-height: 1; margin-top: 3px; -webkit-text-stroke: 1.6px currentColor;
   text-shadow: 2.5px 2px 0 rgb(255 140 203 / .85); }
-#now { font-size: 16px; margin: 10px 24px 0; height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#timer .row { margin-top: 18px; }
+#now { font-size: 16px; margin: 21px 24px 0; height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#timer .row { margin-top: 17px; }
 
-#cat { font-size: 14px; margin-top: 4px; }
-#ask { font-size: 21px; line-height: 1.2; }
+/* sits in the header's empty right side, just above the break countdown */
+#cat { position: absolute; right: 0; bottom: calc(100% + 17px); font-size: 14px; line-height: 16px; }
+#ask { margin-top: 8px; font-size: 21px; line-height: 1.2; }
 #answer { font-size: 21px; line-height: 1.2; margin-top: 5px; }
 #answer span { background: linear-gradient(transparent 55%, rgb(255 140 203 / .75) 55% 92%, transparent 92%); }
 #fact { font-size: 14px; line-height: 1.3; margin-top: 3px; }
@@ -53,9 +57,14 @@ button.plain:hover { text-decoration: underline; }
 #new { flex: 1; min-width: 0; font: inherit; color: inherit; background: none; border: 0; border-bottom: 1.5px solid var(--ink); outline: none; }
 #new::placeholder { color: #5a6ba6; }
 
-nav { display: flex; gap: 6px; margin-top: 8px; }
-nav button[aria-selected="false"] { background: rgb(255 253 246 / .88); border-color: transparent; }
-nav button[aria-selected="true"] { background: var(--pink); }
+#nav { position: relative; }
+#page { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+#page svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#pages { position: absolute; top: 100%; right: 0; display: grid; gap: 2px; padding: 4px; background: var(--paper);
+  border: 1.5px solid var(--ink); border-radius: 12px 9px 13px 8px / 9px 13px 8px 12px; }
+#pages button { border: 0; padding: 1px 10px; font-size: 14px; text-align: left; white-space: nowrap; background: none; }
+#pages button:hover { background: #ffe3f2; }
+#pages button[aria-checked="true"] { background: var(--pink); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @keyframes turn { from { transform: perspective(700px) rotateX(-38deg); } }
 .turn { animation: turn .28s ease-out; }

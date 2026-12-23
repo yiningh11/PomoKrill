@@ -8,7 +8,7 @@ const Art = (() => {
   const scenes = {
     // The pink sun sinks behind the blue hill as the session runs down.
     focus(x, y, p) {
-      const sy = 98 + p * 150, d = Math.hypot(x - 138, y - sy);
+      const sy = 112 + p * 136, d = Math.hypot(x - 138, y - sy);
       const hill = 218 - 34 * Math.exp(-((x - 74) ** 2) / 4200) + 14 * Math.sin(x / 48);
       return [smooth(76, 66, d) * (0.92 - 0.3 * smooth(-60, 70, y - sy)), smooth(hill - 12, hill + 34, y) * 0.86];
     },

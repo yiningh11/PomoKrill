@@ -28,7 +28,7 @@ function tick() {
     return save({ timer: next });
   }
   $('clock').textContent = clockText(left);
-  $('label').textContent = t.mode === 'focus' ? 'focus' : t.over ? 'break is over' : 'break ' + clockText(left);
+  $('label').textContent = t.mode === 'focus' ? '' : t.over ? 'break is over' : 'break ' + clockText(left);
   const scene = page === 'list' ? 'list' : t.mode === 'focus' ? 'focus' : 'break';
   const p = scene === 'focus' ? Math.round((1 - left / FOCUS) * 100) / 100 : 0;
   if (painted !== scene + p) { Art($('art'), scene, p); painted = scene + p; }
@@ -38,9 +38,7 @@ function render() {
   $('timer').hidden = page !== 'timer' || onBreak;
   $('break').hidden = page !== 'timer' || !onBreak;
   $('list').hidden = page !== 'list';
-  $('tab-timer').setAttribute('aria-selected', page === 'timer');
-  $('tab-list').setAttribute('aria-selected', page === 'list');
-  $('tab-timer').setAttribute('aria-controls', onBreak ? 'break' : 'timer');
+  Nav.show(page);
   $('sound').textContent = state.sound ? 'sound on' : 'sound off';
   $('sound').setAttribute('aria-pressed', state.sound);
   $('go').textContent = t.running ? 'pause' : t.left < FOCUS ? 'keep going' : 'start';
@@ -98,12 +96,7 @@ $('new').onkeydown = e => {
 };
 $('new').onblur = () => { if (!$('new').value.trim()) { $('writing').hidden = true; $('hint').hidden = false; } };
 $('hint').onclick = write;
-$('tab-timer').onclick = () => { if (page !== 'timer') go('timer'); };
-$('tab-list').onclick = () => { if (page !== 'list') { go('list'); $('list').focus(); } };
-document.querySelector('nav').onkeydown = e => {
-  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-  const to = page === 'timer' ? 'list' : 'timer'; go(to); $('tab-' + to).focus();
-};
+Nav.onPick = to => { if (to !== page) go(to); };
 $('go').onclick = () => { const t = state.timer; play('pencil'); save({ timer: t.running ? pause(t) : startFrom(t, t.left) }); };
 $('rest').onclick = () => { shown = 0; save({ timer: newBreak(true) }); turn(); };
 $('reveal').onclick = () => { shown++; play('pencil'); renderCard(); };
