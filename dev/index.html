@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PomoKrill time travel (development only)</title>
+<style>
+body { margin: 0; font: 16px/1.6 Georgia, serif; background: #fff; color: #222; }
+body.dark { background: #16181d; color: #d8dade; }
+main { max-width: 40em; padding: 24px; }
+fieldset { font: 14px/1.5 system-ui; border: 1px solid #8888; }
+button { font: inherit; margin: 3px; }
+#log { font: 12px/1.5 ui-monospace, monospace; min-height: 9em; white-space: pre; }
+.stripes { height: 420px; background: repeating-linear-gradient(45deg, #e4572e 0 22px, #17bebb 22px 44px, #ffc914 44px 66px, #2e282a 66px 88px); }
+</style>
+</head>
+<body>
+<main hidden>
+  <h1>PomoKrill time travel</h1>
+  <fieldset><legend>Jump a running focus session to</legend><span id="jumps"></span></fieldset>
+  <fieldset><legend>Page behind the timer</legend><button id="dark">light / dark</button> scroll down for stripes</fieldset>
+  <fieldset><legend>What the note did</legend><div id="log"></div></fieldset>
+  <p>These buttons change the real shared timer, so every open tab follows along. 10:00 and 03:00 start a moment early so you can watch the line being crossed. 00:00 really finishes the session: expect the bell, the notification and a break.</p>
+  <p>Some text to read behind the frosted timer. The krill drifts through cold water in swarms so large that they can be seen from space, feeding by night near the surface and sinking by day.</p>
+  <div class="stripes"></div>
+</main>
+<script src="../core.js"></script>
+<script src="../float.js"></script>
+<script src="dev.js"></script>
+</body>
+</html>

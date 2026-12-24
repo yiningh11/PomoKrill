@@ -11,6 +11,8 @@ const save = change => {
 const play = name => { if (state.sound) Sounds[name](); };
 const clockText = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 
+const put = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; };
+
 function turn() {
   play('flip');
   for (const id of ['timer', 'break', 'list']) { $(id).classList.remove('turn', 'fresh'); void $(id).offsetWidth; $(id).classList.add('turn'); }
@@ -33,10 +35,15 @@ function tick() {
     return;
   }
   // Once a break is over, the big clock shows the focus session that "start" will begin.
-  $('clock').textContent = clockText(t.over ? FOCUS : left);
-  $('label').textContent = t.over ? "break's over" : t.mode;
+  put('clock', clockText(t.over ? FOCUS : left));
+  put('label', t.over ? "break's over" : t.mode);
   // The small clock covers the views that don't have the big one.
-  $('left').textContent = t.over || (page === 'timer' && !onBreak()) ? '' : clockText(left);
+  put('left', t.over || (page === 'timer' && !onBreak()) ? '' : clockText(left));
+  // The folded timer reads MM:SS. Its name changes once a minute, so it never chatters to screen readers.
+  put('digits-main', clockText(t.over ? FOCUS : left)); $('digits-lead').hidden = left >= 600 || t.over;
+  const name = `Focus timer, ${Math.ceil(left / 60)} min left. Open PomoKrill`;
+  if ($('mini').getAttribute('aria-label') !== name) $('mini').setAttribute('aria-label', name);
+  Adaptive.update(t);
 }
 function render() {
   const t = state.timer, quizzing = onBreak();
@@ -121,6 +128,7 @@ function renderTasks() {
   if (kept?.startsWith('task')) $(kept)?.focus();
 }
 function write() {
+  Adaptive.wake();
   if (page !== 'list') go('list');
   $('writing').hidden = false; $('hint').hidden = true; $('new').value = ''; $('new').focus();
   $('writing').scrollIntoView({ block: 'nearest' });
@@ -193,7 +201,7 @@ Art($('grain'));
 deal();
 if (inChrome) {
   // Opening a page mid-break must not pull the cursor out of that page, so only focus if we already have it.
-  chrome.storage.local.get(DEFAULTS).then(s => { state = s; render(); if (document.hasFocus()) focusGuess(); });
+  chrome.storage.local.get(DEFAULTS).then(s => { state = s; render(); if (document.hasFocus()) focusGuess(); setInterval(tick, 500); });
   chrome.storage.onChanged.addListener(ch => {
     let changed = false, began = false;
     for (const k in ch) if (JSON.stringify(state[k]) !== JSON.stringify(ch[k].newValue)) {
@@ -206,6 +214,5 @@ if (inChrome) {
   });
 } else {
   state.tasks = [{ text: 'read chapter 4', done: true }, { text: 'sketch two layouts', done: false }, { text: 'reply to Sam', done: false }];
-  render();
+  render(); setInterval(tick, 500);
 }
-setInterval(tick, 500);

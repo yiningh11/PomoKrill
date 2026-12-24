@@ -174,4 +174,26 @@ section > :not(img) { position: relative; z-index: 1; }
 .fresh #swash path { animation: draw .35s .12s ease-out backwards; }
 .fresh #after { animation: appear .2s ease-out; }
 #responses:not([hidden]) { animation: appear .2s ease-out; }
+/* folding down to just the time (adaptive.js sets data-view, data-flight and the variables) */
+#note { clip-path: inset(-12px -12px -18px -12px round 0px); }
+[data-view="full"] #note { transition: clip-path var(--in) var(--unfold), opacity calc(var(--in) * .45) ease-out; }
+[data-view="mini"] #note { clip-path: inset(calc(300px - var(--mini-h)) 0px 0px calc(276px - var(--mini-w)) round 12px); opacity: 0; visibility: hidden;
+  transition: clip-path var(--out) var(--fold), opacity calc(var(--out) * .6) calc(var(--out) * .4) ease-in, visibility 0s var(--out); }
+/* drawings and controls arrive after the paper and leave before it */
+[data-view="full"] :is(.art, header, #view, #timer .row, #rest, .kelp, .krill, #grain) { transition: opacity calc(var(--in) * .6) calc(var(--in) * .15) ease-out, background-color .15s, transform .08s, box-shadow .08s; }
+[data-view="full"] :is(.kelp, .krill, #timer .row, #rest) { transition-delay: calc(var(--in) * .35), 0s, 0s, 0s; }
+[data-view="mini"] :is(.art, header, #view, #timer .row, #rest, .kelp, .krill, #grain) { opacity: 0; transition: opacity calc(var(--out) * .45) ease-out; }
+#mini { position: absolute; z-index: 10; left: calc(288px - var(--mini-w)); top: calc(312px - var(--mini-h)); width: var(--mini-w); height: var(--mini-h);
+  display: grid; place-items: center; padding: 0; border-radius: 12px; transition: none; }
+#mini, #mini:hover, #mini:active { border: 0; background: none; box-shadow: none; transform: none; }
+#mini:focus-visible { outline-offset: -3px; }
+#digits { display: block; font: 400 26px/1 var(--bold); letter-spacing: -.015em; font-kerning: none; font-variant-numeric: tabular-nums; white-space: nowrap;
+  text-shadow: .555px .416px 0 var(--cream), 1.248px .97px 0 var(--pink); transition: transform var(--out) var(--fold); }
+#digits-lead { transition: opacity calc(var(--out) * .4) calc(var(--out) * .6) ease-out; }
+[data-view="full"] #digits { transform: var(--home); transition: transform var(--in) var(--unfold); }
+[data-view="full"] #digits-lead { opacity: 0; transition: opacity calc(var(--in) * .2) ease-out; }
+[data-view="full"] #mini { pointer-events: none; }
+:root:not([data-view="mini"], [data-flight]) #mini { opacity: 0; visibility: hidden; transition: opacity 90ms, visibility 0s 90ms; }
+[data-flight] :is(#clock, #left), [data-view="mini"] :is(#clock, #left) { visibility: hidden; }
+.still *, .still { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

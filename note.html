@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="note.css">
 </head>
 <body>
+<div id="glass" aria-hidden="true"></div>
 <main id="note">
   <div class="art" aria-hidden="true">
     <img id="reef" src="art/reef.svg" alt="">
@@ -82,7 +83,10 @@
 
   <canvas id="grain" aria-hidden="true"></canvas>
 </main>
+<button id="mini"><span id="digits" aria-hidden="true"><span id="digits-lead">0</span><span id="digits-main"></span></span></button>
 <script src="core.js"></script>
+<script src="float.js"></script>
+<script src="adaptive.js"></script>
 <script src="cards.js"></script>
 <script src="answers.js"></script>
 <script src="sounds.js"></script>
