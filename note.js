@@ -204,7 +204,7 @@ if (inChrome) {
   chrome.storage.local.get(DEFAULTS).then(s => { state = s; render(); if (document.hasFocus()) focusGuess(); setInterval(tick, 500); });
   chrome.storage.onChanged.addListener(ch => {
     let changed = false, began = false;
-    for (const k in ch) if (JSON.stringify(state[k]) !== JSON.stringify(ch[k].newValue)) {
+    for (const k in ch) if (k in DEFAULTS && JSON.stringify(state[k]) !== JSON.stringify(ch[k].newValue)) {
       if (k === 'timer' && ch[k].newValue?.mode !== state.timer.mode) { page = 'timer'; began = ch[k].newValue?.mode === 'break'; }
       state[k] = ch[k].newValue ?? DEFAULTS[k]; changed = true;
     }

@@ -15,6 +15,11 @@ A Pomodoro Chrome extension that turns your 5-minute study breaks into bite-size
 - Sounds: `sounds.js`
 - When the note folds and unfolds: `TIMER_UI_CONFIG` and `uiState` in `float.js`; the movement itself is in `adaptive.js` and the end of `note.css`
 
+- Where the note sits and how dragging feels: `TIMER_UI_CONFIG` and `placeNote` in `float.js`; the dragging itself is in `content.js`
+
+## Moving the note
+Drag the small timer from anywhere on it, or the open note by its header (the logo and shrimp). It stays where you drop it, in every tab, and is remembered after Chrome restarts.
+
 ## Testing the folding timer
 1. In `chrome://extensions`, reload PomoKrill and copy its ID.
 2. Open `chrome-extension://<that ID>/dev/index.html`. Its buttons jump the shared timer to 25:00, 10:05, 10:00, 09:55, 03:05, 03:00, 00:05 or 00:00.

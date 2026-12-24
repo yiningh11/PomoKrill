@@ -177,13 +177,13 @@ section > :not(img) { position: relative; z-index: 1; }
 /* folding down to just the time (adaptive.js sets data-view, data-flight and the variables) */
 #note { clip-path: inset(-12px -12px -18px -12px round 0px); }
 [data-view="full"] #note { transition: clip-path var(--in) var(--unfold), opacity calc(var(--in) * .45) ease-out; }
-[data-view="mini"] #note { clip-path: inset(calc(300px - var(--mini-h)) 0px 0px calc(276px - var(--mini-w)) round 12px); opacity: 0; visibility: hidden;
+[data-view="mini"] #note { clip-path: inset(var(--mini-y) calc(276px - var(--mini-w) - var(--mini-x)) calc(300px - var(--mini-h) - var(--mini-y)) var(--mini-x) round 12px); opacity: 0; visibility: hidden;
   transition: clip-path var(--out) var(--fold), opacity calc(var(--out) * .6) calc(var(--out) * .4) ease-in, visibility 0s var(--out); }
 /* drawings and controls arrive after the paper and leave before it */
 [data-view="full"] :is(.art, header, #view, #timer .row, #rest, .kelp, .krill, #grain) { transition: opacity calc(var(--in) * .6) calc(var(--in) * .15) ease-out, background-color .15s, transform .08s, box-shadow .08s; }
 [data-view="full"] :is(.kelp, .krill, #timer .row, #rest) { transition-delay: calc(var(--in) * .35), 0s, 0s, 0s; }
 [data-view="mini"] :is(.art, header, #view, #timer .row, #rest, .kelp, .krill, #grain) { opacity: 0; transition: opacity calc(var(--out) * .45) ease-out; }
-#mini { position: absolute; z-index: 10; left: calc(288px - var(--mini-w)); top: calc(312px - var(--mini-h)); width: var(--mini-w); height: var(--mini-h);
+#mini { position: absolute; z-index: 10; left: calc(12px + var(--mini-x)); top: calc(12px + var(--mini-y)); width: var(--mini-w); height: var(--mini-h);
   display: grid; place-items: center; padding: 0; border-radius: 12px; transition: none; }
 #mini, #mini:hover, #mini:active { border: 0; background: none; box-shadow: none; transform: none; }
 #mini:focus-visible { outline-offset: -3px; }

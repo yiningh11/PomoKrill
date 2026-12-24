@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PomoKrill",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "A vintage stationery note with a focus timer, a to-do list and type-your-answer trivia breaks.",
   "minimum_chrome_version": "116",
   "permissions": ["storage", "alarms", "notifications", "offscreen"],

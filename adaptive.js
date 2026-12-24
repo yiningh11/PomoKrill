@@ -5,12 +5,17 @@ const Adaptive = (() => {
   const note = id('note'), mini = id('mini'), digits = id('digits'), main = id('digits-main'), glass = id('glass');
   const solo = window.parent === window; // opened on its own, not inside a web page
   let timer, state, folded = false, openedAt = 0;
-  let hovering = false, pressing = false, wasEngaged = false, touch = false;
+  let inside = false, onGrip = false, dragging = false; // pointer over this frame, or over the overlay's drag grip
+  let pressing = false, wasEngaged = false, touch = false;
   let quietUntil = location.hash === '#opened' ? Date.now() + C.inactivityDelay : 0; // just opened from the toolbar
   let reminderUntil = 0, lastLeft = null, alarm, landing;
 
   const px = { '--mini-w': C.minimizedWidth + 'px', '--mini-h': C.minimizedHeight + 'px', '--in': C.expandDuration + 'ms', '--out': C.collapseDuration + 'ms',
-    '--unfold': C.expandEasing, '--fold': C.collapseEasing };
+    '--unfold': C.expandEasing, '--fold': C.collapseEasing,
+    // Where the small timer sits inside the note. The overlay says so through the size of this frame, because
+    // Chrome shows a frame's new size and its new contents together; a message would arrive a moment late.
+    '--mini-x': solo ? B.width - C.minimizedWidth + 'px' : `calc(100vw - ${B.frameWidth}px)`,
+    '--mini-y': solo ? B.height - C.minimizedHeight + 'px' : `calc(100vh - ${B.frameHeight}px)` };
   for (const k in px) root.style.setProperty(k, px[k]);
 
   // Keyboard focus only: a button that was clicked with the mouse shouldn't hold the note open.
@@ -18,7 +23,9 @@ const Adaptive = (() => {
 
   function update(next = timer) {
     if (!next) return;
-    timer = next; clearTimeout(alarm);
+    timer = next;
+    if (dragging) return; // whatever comes due waits until the note is put down
+    clearTimeout(alarm);
     const now = Date.now(), awake = document.visibilityState === 'visible', running = timer.mode === 'focus' && timer.running, left = secondsLeft(timer);
     // The reminder needs to see the clock cross the line while this tab is showing. That makes it happen once
     // per session, and never on a refresh, a tab switch or a new page.
@@ -27,7 +34,7 @@ const Adaptive = (() => {
       lastLeft = left;
     } else { lastLeft = null; if (!running) reminderUntil = 0; }
 
-    const engaged = hovering || pressing || focused();
+    const engaged = inside || onGrip || pressing || focused();
     if (wasEngaged && !engaged) quietUntil = Math.max(quietUntil, now + (touch ? C.inactivityDelay : C.hoverExitDelay));
     wasEngaged = engaged;
 
@@ -76,25 +83,29 @@ const Adaptive = (() => {
   // Opened by a click, a tap or a key rather than by hovering: treat it as fresh activity.
   function wake() { quietUntil = Date.now() + C.inactivityDelay; update(); }
 
-  const inMini = e => e.clientX >= B.frameWidth - B.right - C.minimizedWidth && e.clientX <= B.frameWidth - B.right &&
-    e.clientY >= B.frameHeight - B.bottom - C.minimizedHeight && e.clientY <= B.frameHeight - B.bottom;
+  const inMini = e => { const r = mini.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
   // Inside a web page the frame is cut to the visible part, so any pointer event means "over the note".
   const over = e => !solo || (folded ? inMini(e) : e.clientX < B.frameWidth && e.clientY < B.frameHeight);
-  function setHover(on) {
-    if (on === hovering) return;
-    hovering = on; update();
+  function hover(e) {
+    const on = over(e); touch = e.pointerType !== 'mouse';
+    if (on === inside) return;
+    inside = on; onGrip = false; update();
     if (on && !solo) parent.postMessage({ pomokrill: 'hover', since: Date.now() }, '*');
   }
-  const hover = e => { touch = e.pointerType !== 'mouse'; setHover(over(e)); };
   root.addEventListener('pointerenter', hover);
   root.addEventListener('pointermove', hover);
-  root.addEventListener('pointerleave', () => setHover(false));
-  // A frame can miss its own pointerleave, so the overlay also reports when the pointer is back on the page.
-  addEventListener('message', e => { if (!solo && e.source === parent && e.data?.pomokrill === 'left') setHover(false); });
+  root.addEventListener('pointerleave', () => { inside = false; update(); });
+  if (!solo) addEventListener('message', e => {
+    if (e.source !== parent) return;
+    const { pomokrill: what, on } = e.data ?? {};
+    if (what === 'pointer') { inside = false; onGrip = on; update(); } // the pointer is out there: on the grip, or on the page
+    if (what === 'drag') { dragging = on; update(); }
+    if (what === 'open') { onGrip = on; touch = !on; if (on) update(); else wake(); } // clicked; a finger doesn't hover, so it gets longer
+  });
   addEventListener('pointerdown', () => { pressing = true; update(); }, true);
   for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { pressing = false; update(); }, true);
   for (const type of ['focusin', 'focusout', 'focus', 'blur']) addEventListener(type, () => setTimeout(update)); // after focus has settled
-  document.addEventListener('visibilitychange', () => { hovering = pressing = wasEngaged = false; lastLeft = null; update(); });
+  document.addEventListener('visibilitychange', () => { inside = onGrip = pressing = wasEngaged = false; lastLeft = null; update(); });
   // A click meant for the small timer can land just after it has opened. Don't let it press what's underneath.
   addEventListener('click', e => {
     if (e.detail && openedAt && performance.now() - openedAt < C.expandDuration + 150 && inMini(e)) { e.preventDefault(); e.stopPropagation(); }
