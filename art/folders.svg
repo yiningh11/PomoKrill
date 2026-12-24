@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 300">
+<filter id="s" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="-.6" stdDeviation="1.6" flood-color="#4A3B26" flood-opacity=".3"/></filter>
+<path d="M5 283V60Q5 52 13 52H88C94 52 95 49 97 44L98 44Q100 37 107 37H185Q192 37 194 44L196 45C197.5 50 199 52 205 52H262.5Q270.5 52 270.5 60V283Q270.5 291 262.5 291H13Q5 291 5 283Z" fill="#DFD2B9" stroke="#8D7F6C" stroke-width=".8" filter="url(#s)"/>
+<path d="M4 284V49Q4 41 12 41H111Q118 41 120 48L122 51.5C123.5 56.5 125 58.5 131 58.5H264Q272 58.5 272 66.5V284Q272 292 264 292H12Q4 292 4 284Z" fill="#EDC9C5" stroke="#8D7F6C" stroke-width=".8" filter="url(#s)"/>
+<path d="M7 286V72Q7 65 14 65H262Q269 65 269 72V286Q269 293 262 293H14Q7 293 7 286Z" fill="#FCF8EF" stroke="#8D7F6C" stroke-width=".8" filter="url(#s)"/>
+</svg>

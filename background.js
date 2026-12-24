@@ -2,7 +2,7 @@ importScripts('core.js');
 const load = () => chrome.storage.local.get(DEFAULTS);
 
 async function badge(t) {
-  await chrome.action.setBadgeBackgroundColor({ color: t.mode === 'focus' ? '#2f5fc4' : '#ff8ccb' });
+  await chrome.action.setBadgeBackgroundColor({ color: t.mode === 'focus' ? '#41654c' : '#ed5086' });
   await chrome.action.setBadgeText({ text: t.running ? String(Math.ceil(secondsLeft(t) / 60)) : '' });
 }
 async function schedule(t) {

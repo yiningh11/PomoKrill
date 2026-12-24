@@ -1,7 +1,8 @@
 // [category, prompt, uncommon answer, fact, extra detail, Wikipedia page]
+// Every prompt also needs a list of accepted answers in answers.js.
 const CARDS = [
 ["geography","Name a river","Limpopo","It curves through southern Africa to the Indian Ocean.","It forms part of South Africa's border with Botswana and Zimbabwe, then crosses Mozambique.","Limpopo_River"],
-["geography","Name a capital city","Thimphu","Bhutan's capital is known for having no traffic lights.","Police officers direct cars by hand at its main junction.","Thimphu"],
+["geography","Name a country's capital city","Thimphu","Bhutan's capital is known for having no traffic lights.","Police officers direct cars by hand at its main junction.","Thimphu"],
 ["geography","Name an island","Socotra","Its dragon's blood trees look like open umbrellas.","It belongs to Yemen, and many of its plants grow nowhere else.","Socotra"],
 ["geography","Name a desert","Taklamakan","This desert in northwest China is mostly shifting sand dunes.","Silk Road travelers went around its edges instead of across it.","Taklamakan_Desert"],
 ["geography","Name a landlocked country","Lesotho","It is completely surrounded by South Africa.","Only San Marino and Vatican City are like it.","Lesotho"],

@@ -10,10 +10,11 @@ A Pomodoro Chrome extension that turns your 5-minute study breaks into bite-size
 ## Where to change things
 - Timer lengths: top of `core.js`
 - Trivia cards: `cards.js`
-- Colors and text: top of `note.css`; print inks and shapes: `art.js`
+- Accepted answers, niche answers and known wrong answers: `answers.js` (the format is explained at the top)
+- Colors, fonts, spacing and textures: top of `note.css`; paper grain: `art.js`; drawings: `art/`
 - Sounds: `sounds.js`
 
 The note can't appear on Chrome's own pages (such as `chrome://` and the new tab page) or the Chrome Web Store.
 Everything is saved in your browser. The extension doesn't read pages or send data anywhere.
 
-Font: Coming Soon, Apache License 2.0 (`fonts/LICENSE.txt`).
+Fonts, all bundled in `fonts/` with their licenses: Shrikhand, Archivo Black and IBM Plex Mono (SIL Open Font License 1.1), and Coming Soon (Apache License 2.0).

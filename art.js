@@ -1,40 +1,29 @@
-// Two-ink "riso" print: every pixel either gets ink or doesn't, and where pink and blue overlap they multiply.
+// Aged-paper texture. It is printed once on a see-through canvas above the note, so the paper picks up
+// grain and fibers and the ink picks up small gaps, like an old print. The drawings are in art/*.svg.
 const Art = (() => {
-  const W = 276, H = 300, N = W * H, noise = new Float32Array(N);
-  let seed = 7;
-  for (let i = 0; i < N; i++) { seed = (seed * 16807) % 2147483647; noise[i] = seed / 2147483647; }
-  const PAPER = [255, 253, 246], PINK = [255, 140, 203], BLUE = [82, 142, 232];
-  const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-  const scenes = {
-    // The pink sun sinks behind the blue hill as the session runs down.
-    focus(x, y, p) {
-      const sy = 98 + p * 150, d = Math.hypot(x - 138, y - sy);
-      const hill = 218 - 34 * Math.exp(-((x - 74) ** 2) / 4200) + 14 * Math.sin(x / 48);
-      return [smooth(76, 66, d) * (0.92 - 0.3 * smooth(-60, 70, y - sy)), smooth(hill - 12, hill + 34, y) * 0.86];
-    },
-    list(x, y) {
-      const hill = 262 + 16 * Math.sin(x / 60 + 2);
-      return [smooth(96, 20, Math.hypot(x - 268, y - 4)) * 0.8, smooth(hill - 14, hill + 40, y) * 0.8];
-    },
-    break(x, y) {
-      const hill = 258 - 14 * Math.sin(x / 55);
-      return [smooth(hill - 26, hill + 30, y) * 0.85, smooth(90, 10, Math.hypot(x - 280, (y + 6) * 1.2)) * 0.3];
-    }
-  };
-  return function draw(canvas, scene, p) {
-    canvas.width = W; canvas.height = H;
-    const g = canvas.getContext('2d'), im = g.createImageData(W, H), px = im.data, f = scenes[scene];
-    for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) {
-      const [pink, blue] = f(x, y, p), a = noise[i] < pink, b = noise[(i + 9173) % N] < blue, o = i * 4;
-      const grain = 1 - noise[(i + 4001) % N] * 0.025;
-      for (let c = 0; c < 3; c++) {
-        let v = PAPER[c] * grain;
-        if (a) v *= PINK[c] / 255;
-        if (b) v *= BLUE[c] / 255;
-        px[o + c] = v;
-      }
-      px[o + 3] = 255;
+  const W = 276, H = 300;
+  return function draw(canvas) {
+    const scale = Math.min(2, Math.max(1, window.devicePixelRatio || 1)), w = Math.round(W * scale), h = Math.round(H * scale);
+    let seed = 7;
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    canvas.width = w; canvas.height = h;
+    const g = canvas.getContext('2d'), im = g.createImageData(w, h), px = im.data;
+    for (let o = 0; o < px.length; o += 4) {
+      const dark = rand() < 0.5, c = dark ? [88, 66, 38] : [255, 250, 238];
+      px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2];
+      px[o + 3] = rand() ** 2 * (dark ? 26 : 34);
     }
     g.putImageData(im, 0, 0);
+    g.scale(scale, scale); g.lineCap = 'round';
+    for (let i = 0; i < 120; i++) { // paper fibers
+      const x = rand() * W, y = rand() * H, a = rand() * 6.3, l = 3 + rand() * 7, b = a + (rand() - 0.5) * 1.6;
+      g.strokeStyle = `rgb(98 76 46 / ${0.06 + rand() * 0.1})`; g.lineWidth = 0.35 + rand() * 0.3;
+      g.beginPath(); g.moveTo(x, y);
+      g.quadraticCurveTo(x + Math.cos(a) * l / 2, y + Math.sin(a) * l / 2, x + Math.cos(b) * l, y + Math.sin(b) * l); g.stroke();
+    }
+    for (let i = 0; i < 420; i++) { // spots where the ink didn't take
+      g.fillStyle = `rgb(252 246 234 / ${0.25 + rand() * 0.45})`;
+      g.beginPath(); g.arc(rand() * W, rand() * H, 0.2 + rand() * 0.4, 0, 6.3); g.fill();
+    }
   };
 })();

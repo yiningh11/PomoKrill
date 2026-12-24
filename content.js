@@ -9,7 +9,7 @@
     if (want && !frame) {
       frame = document.createElement('iframe');
       frame.src = chrome.runtime.getURL('note.html');
-      frame.title = 'Sticky Pomodoro';
+      frame.title = 'PomoKrill';
       frame.allow = 'autoplay';
       const s = { position: 'fixed', right: '12px', bottom: '12px', width: '300px', height: '330px', border: '0',
         margin: '0', padding: '0', background: 'transparent', 'color-scheme': 'light', 'z-index': '2147483647', display: 'block' };
